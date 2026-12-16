@@ -78,8 +78,7 @@ function BrowserPreview({
       <Image
         src={preview.src}
         alt={preview.alt}
-        width={1600}
-        height={1000}
+        placeholder="blur"
         sizes="(min-width: 768px) 704px, 100vw"
         quality={85}
         className="w-full h-auto transition-opacity group-hover:opacity-90"

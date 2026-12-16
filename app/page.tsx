@@ -9,8 +9,6 @@ import {
 import { ModeToggle } from "@/components/theme-button";
 import { Section } from "@/components/section";
 import { ProfileHeader } from "@/components/profile-header";
-import { ServicesSection } from "@/components/services-section";
-import { ProcessSection } from "@/components/process-section";
 import { ProjectsSection } from "@/components/projects-section";
 import { PhotoGallery } from "@/components/photo-gallery";
 import { SkillsSection } from "@/components/skills-section";
@@ -23,14 +21,6 @@ export default function Page() {
       <main className="container mx-auto px-4 py-20 sm:py-28 lg:py-32">
         <div className="max-w-3xl mx-auto">
           <ProfileHeader profile={profile} />
-
-          <Section title="Services">
-            <ServicesSection />
-          </Section>
-
-          <Section title="Comment je travaille">
-            <ProcessSection />
-          </Section>
 
           <Section title="Mes projets">
             <ProjectsSection featured={featuredProject} projects={projects} />

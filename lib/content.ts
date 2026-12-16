@@ -1,3 +1,5 @@
+import staylowPreview from "@/public/projects/staylow.jpg";
+
 export const profile = {
   full_name: "Christopher Crépin",
   title: "Développeur Full-Stack — Freelance",
@@ -92,10 +94,11 @@ export const featuredProject = {
     "Coolify",
   ],
   links: [{ label: "Voir le site", href: "https://events.staylow.fr" }],
-  // Capture de la page d'accueil, affichée dans un cadre de navigateur.
-  // À refaire quand l'interface change (public/projects/, 1600×1000).
+  // Capture du site, affichée dans un cadre de navigateur. Pour la mettre à jour,
+  // remplacer public/projects/staylow.jpg (import statique : l'URL change avec
+  // le contenu, aucun cache ne sert l'ancienne version).
   preview: {
-    src: "/projects/staylow.jpg",
+    src: staylowPreview,
     alt: "Page d'accueil de Staylow : carte des événements automobiles, filtres et liste des événements à venir",
     url: "events.staylow.fr",
   },
