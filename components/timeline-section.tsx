@@ -1,4 +1,5 @@
 import { Briefcase } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import type { timeline } from "@/lib/content";
@@ -39,7 +40,16 @@ export function TimelineSection({
                       {entry.work.role}
                     </span>
                     <span className="text-muted-foreground">
-                      chez {entry.work.company} · Alternance
+                      chez{" "}
+                      <a
+                        href={entry.work.companyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-4 hover:text-foreground"
+                      >
+                        {entry.work.company}
+                      </a>{" "}
+                      · Alternance
                     </span>
                   </p>
                   <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
@@ -56,6 +66,19 @@ export function TimelineSection({
                       </li>
                     ))}
                   </ul>
+                  {entry.work.tech.length > 0 && (
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {entry.work.tech.map((t) => (
+                        <Badge
+                          key={t}
+                          variant="outline"
+                          className="text-xs font-mono"
+                        >
+                          {t}
+                        </Badge>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
             </CardContent>

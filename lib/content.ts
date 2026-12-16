@@ -23,15 +23,17 @@ export const timeline = [
       "CESI en alternance - Le Mans. Spécialité : Manager en architecture & applications logicielles des SI : méthodes et outils de gestion de projets approfondis.",
     work: {
       company: "KLOCEL",
+      companyUrl: "https://www.klocel.com",
       role: "Chef de projet",
       summary:
-        "Pilotage des projets d'adaptation de CELLA, le logiciel de l'entreprise, aux besoins de ses clients.",
+        "Pilotage des projets d'adaptation de CELLA, le WMS (logiciel de gestion d'entrepôt) édité par KLOCEL, aux flux logistiques de ses clients.",
       highlights: [
         "Qualification des demandes clients et analyse de leurs besoins",
-        "Définition des adaptations à apporter à CELLA et suivi de leur réalisation",
+        "Définition des adaptations de CELLA à leurs flux et suivi de leur réalisation",
         "Accompagnement du client jusqu'à la mise en production",
         "Interface entre les clients et l'équipe technique tout au long du projet",
       ],
+      tech: [] as string[],
     },
   },
   {
@@ -41,14 +43,16 @@ export const timeline = [
       "CESI en alternance - Le Mans. Spécialités Concepteur Développeur d'Applications : développement d'applications web et logicielles, bases de données, méthodes de gestion de projet.",
     work: {
       company: "KLOCEL",
+      companyUrl: "https://www.klocel.com",
       role: "Développeur analyste",
       summary:
-        "Intégration d'une solution de connexion unique (SSO) dans CELLA, le logiciel de l'entreprise.",
+        "Intégration de l'authentification unique (SSO) dans CELLA, le WMS (logiciel de gestion d'entrepôt) édité par KLOCEL, développé en Next.js et Python.",
       highlights: [
         "Analyse du fonctionnement de l'authentification existante",
-        "Développement de la connexion SSO : les utilisateurs accèdent à CELLA avec leur compte d'entreprise, sans identifiants supplémentaires",
+        "Mise en place de la connexion SSO OpenID Connect : les utilisateurs se connectent à CELLA avec le compte de leur entreprise",
         "Tests et mise en production de l'intégration",
       ],
+      tech: ["Next.js", "TypeScript", "Python", "GraphQL", "OpenID Connect"],
     },
   },
   {
