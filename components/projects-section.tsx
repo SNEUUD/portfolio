@@ -1,6 +1,13 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import type {
   featuredProject as featuredProjectContent,
   projects as projectsContent,
@@ -94,7 +101,7 @@ function FeaturedProjectCard({ project }: { project: FeaturedProject }) {
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="rounded-xl border border-border bg-card p-6 flex flex-col gap-4">
+    <article className="h-full w-full rounded-xl border border-border bg-card p-6 flex flex-col gap-4">
       <div className="space-y-1">
         <h3 className="text-lg font-semibold tracking-tight font-mono">
           {project.name}
@@ -115,6 +122,34 @@ function ProjectCard({ project }: { project: Project }) {
   );
 }
 
+// Les autres projets défilent dans un carrousel : une carte et un aperçu de la suivante sur mobile pour
+// inviter à faire glisser, deux cartes à partir de sm. Les flèches n'apparaissent
+// que s'il y a plus de projets que de cartes visibles.
+function ProjectsCarousel({ projects }: { projects: Project[] }) {
+  const scrollable = projects.length > 2;
+
+  return (
+    <Carousel opts={{ align: "start", loop: scrollable }} className="w-full">
+      <CarouselContent className="-ml-4 sm:-ml-6">
+        {projects.map((project) => (
+          <CarouselItem
+            key={project.name}
+            className="pl-4 sm:pl-6 basis-[85%] sm:basis-1/2 flex"
+          >
+            <ProjectCard project={project} />
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      {scrollable && (
+        <>
+          <CarouselPrevious className="-left-12 hidden md:flex" />
+          <CarouselNext className="-right-12 hidden md:flex" />
+        </>
+      )}
+    </Carousel>
+  );
+}
+
 export function ProjectsSection({
   featured,
   projects,
@@ -125,13 +160,7 @@ export function ProjectsSection({
   return (
     <div className="flex flex-col gap-6">
       <FeaturedProjectCard project={featured} />
-      {projects.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {projects.map((project) => (
-            <ProjectCard key={project.name} project={project} />
-          ))}
-        </div>
-      )}
+      {projects.length > 0 && <ProjectsCarousel projects={projects} />}
     </div>
   );
 }
