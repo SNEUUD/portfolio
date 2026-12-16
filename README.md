@@ -71,9 +71,3 @@ Les messages envoyés depuis le bouton « Me contacter » sont transmis à un we
 | `NEXT_PUBLIC_BASE_PATH` | Non         | Préfixe d'URL si le site est servi dans un sous-dossier.          |
 
 En local, mettez-les dans un fichier `.env.local` (ignoré par Git).
-
-## Déploiement
-
-Le site est auto-hébergé sur un serveur personnel (Raspberry Pi) et déployé avec [Coolify](https://coolify.io), qui le construit avec Railpack (`npm run build`, puis `npm run start`). Il n'y a pas de Dockerfile à maintenir.
-
-Les en-têtes de sécurité (CSP, `X-Frame-Options`, etc.) sont définis dans `next.config.ts`.
