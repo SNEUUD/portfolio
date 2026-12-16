@@ -4,6 +4,27 @@ import { Badge } from "@/components/ui/badge";
 import { ContactDialog } from "@/components/contact-dialog";
 import type { profile as profileContent } from "@/lib/content";
 
+// Logo Forgejo (absent de lucide-react), en monochrome comme les autres icônes.
+function ForgejoIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 212 212"
+      fill="none"
+      stroke="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <g transform="translate(6,6)">
+        <path d="M58 168 v-98 a50 50 0 0 1 50-50 h20" strokeWidth="25" />
+        <path d="M58 168 v-30 a50 50 0 0 1 50-50 h20" strokeWidth="25" />
+        <circle cx="142" cy="20" r="18" strokeWidth="15" />
+        <circle cx="142" cy="88" r="18" strokeWidth="15" />
+        <circle cx="58" cy="180" r="18" strokeWidth="15" />
+      </g>
+    </svg>
+  );
+}
+
 const iconLinkClass =
   "text-muted-foreground hover:text-foreground transition-colors";
 
@@ -62,6 +83,17 @@ export function ProfileHeader({ profile }: { profile: typeof profileContent }) {
         >
           <Github className="size-5" />
         </a>
+        {profile?.forgejo_url && (
+          <a
+            href={profile.forgejo_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Forgejo"
+            className={iconLinkClass}
+          >
+            <ForgejoIcon className="size-5" />
+          </a>
+        )}
       </div>
     </div>
   );
