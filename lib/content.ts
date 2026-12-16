@@ -6,7 +6,7 @@ export const profile = {
   bio: "Développeur full-stack en Mastère architecture & applications logicielles. Je conçois et développe des applications web de bout en bout, du front jusqu'à l'infrastructure. Je suis disponible pour des missions freelance en développement web full-stack.",
   email: "christopher.crepin.72000@gmail.com",
   location: "Le Mans (72), France",
-  avatar_url: "",
+  avatar_url: "/photos/avatar.jpg",
   github_url: "https://github.com/SNEUUD",
   linkedin_url: "https://www.linkedin.com/in/christopher-cr%C3%A9pin/",
 };
