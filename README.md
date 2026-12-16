@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Christopher Crépin
 
-## Getting Started
+Portfolio de développeur full-stack : présentation, projets (dont Staylow, le projet principal), compétences, parcours et formulaire de contact.
 
-First, run the development server:
+En ligne : <https://portfolio.development.staylow.fr>
+
+## Stack
+
+- [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript
+- Tailwind CSS 4 et composants [shadcn/ui](https://ui.shadcn.com) (Radix UI)
+- Thème clair / sombre avec `next-themes`, carrousel avec Embla
+- Police Geist
+
+Le site n'a pas de base de données : tout le contenu est statique, dans des fichiers TypeScript.
+
+## Démarrer en local
+
+Node.js 20.9 ou plus récent est nécessaire.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Le site est alors sur <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Commande        | Rôle                                   |
+| --------------- | -------------------------------------- |
+| `npm run dev`   | Serveur de développement               |
+| `npm run build` | Build de production                    |
+| `npm run start` | Sert le build de production            |
+| `npm run lint`  | Vérifie le code avec ESLint            |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Modifier le contenu
 
-## Learn More
+Presque tout se change dans **`lib/content.ts`** :
 
-To learn more about Next.js, take a look at the following resources:
+- `profile` : nom, titre, bio, localisation, disponibilité, liens (GitHub, LinkedIn, Forgejo)
+- `featuredProject` : la carte de Staylow (description, fonctionnalités, stack, capture)
+- `projects` : les autres projets, affichés dans le carrousel
+- `skillsByCategory` : les compétences, par catégorie
+- `timeline` : le parcours ; le champ `work` ajoute le poste occupé pendant une alternance
+- `interests` : la section « Hors écran » et ses photos
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+L'adresse du site est dans **`lib/site.ts`**. Elle sert à l'URL canonique, au `sitemap.xml`, au `robots.txt`, aux balises de partage et aux données structurées.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Les mentions légales sont dans `components/site-footer.tsx`.
 
-## Deploy on Vercel
+### Images
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Photos : `public/photos/` (photo de profil et galerie « Hors écran »).
+- Capture de Staylow : `public/projects/staylow.jpg` (1600 px de large). Elle est importée dans `lib/content.ts`, donc son URL change avec son contenu : il suffit de remplacer le fichier.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Référencement et partage
+
+Ces éléments sont générés au build à partir de `lib/content.ts` et `lib/site.ts` :
+
+- **Image de partage** (`app/opengraph-image.tsx`) : l'aperçu affiché quand le lien est partagé (LinkedIn, Discord, X…). Elle utilise la police Geist de `assets/fonts/`, distribuée sous licence OFL (`assets/fonts/OFL-Geist.txt`).
+- **Données structurées** (`lib/structured-data.ts`) : un JSON-LD schema.org de type `ProfilePage` qui décrit la page aux moteurs de recherche. À vérifier avec le [test des résultats enrichis de Google](https://search.google.com/test/rich-results).
+- `app/sitemap.ts` et `app/robots.ts`.
+
+## Formulaire de contact
+
+Les messages envoyés depuis le bouton « Me contacter » sont transmis à un webhook Discord (`app/api/contact/route.ts`). Les envois sont limités à 5 par adresse IP toutes les 10 minutes.
+
+## Variables d'environnement
+
+| Variable                | Obligatoire | Rôle                                                              |
+| ----------------------- | ----------- | ----------------------------------------------------------------- |
+| `DISCORD_WEBHOOK_URL`   | Oui         | Webhook Discord qui reçoit les messages du formulaire de contact. |
+| `NEXT_PUBLIC_BASE_PATH` | Non         | Préfixe d'URL si le site est servi dans un sous-dossier.          |
+
+En local, mettez-les dans un fichier `.env.local` (ignoré par Git).
+
+## Déploiement
+
+Le site est auto-hébergé sur un serveur personnel (Raspberry Pi) et déployé avec [Coolify](https://coolify.io), qui le construit avec Railpack (`npm run build`, puis `npm run start`). Il n'y a pas de Dockerfile à maintenir.
+
+Les en-têtes de sécurité (CSP, `X-Frame-Options`, etc.) sont définis dans `next.config.ts`.
