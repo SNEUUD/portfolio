@@ -2,6 +2,7 @@ import {
   profile,
   timeline,
   skillsByCategory,
+  featuredProject,
   projects,
   interests,
 } from "@/lib/content";
@@ -10,7 +11,7 @@ import { Section } from "@/components/section";
 import { ProfileHeader } from "@/components/profile-header";
 import { ServicesSection } from "@/components/services-section";
 import { ProcessSection } from "@/components/process-section";
-import { CarouselProjects } from "@/components/carousel-projects";
+import { ProjectsSection } from "@/components/projects-section";
 import { PhotoGallery } from "@/components/photo-gallery";
 import { SkillsSection } from "@/components/skills-section";
 import { TimelineSection } from "@/components/timeline-section";
@@ -32,7 +33,7 @@ export default function Page() {
           </Section>
 
           <Section title="Mes projets">
-            <CarouselProjects projects={projects} />
+            <ProjectsSection featured={featuredProject} projects={projects} />
           </Section>
 
           <Section title="Mes compétences">

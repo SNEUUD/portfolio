@@ -9,6 +9,7 @@ export const profile = {
   avatar_url: "/photos/avatar.jpg",
   github_url: "https://github.com/SNEUUD",
   linkedin_url: "https://www.linkedin.com/in/christopher-cr%C3%A9pin/",
+  forgejo_url: "https://forgejo.development.staylow.fr/sneuud",
 };
 
 export const timeline = [
@@ -16,7 +17,7 @@ export const timeline = [
     date: "2025 - en cours",
     title: "Mastère — Manager en architecture & applications logicielles des SI (BAC+5)",
     content:
-      "CESI  en alternance - Le Mans. Spécialité : Manager en architecture & applications logicielles des SI : méthodes et outils de gestion de projets approfondis.",
+      "CESI en alternance - Le Mans. Spécialité : Manager en architecture & applications logicielles des SI : méthodes et outils de gestion de projets approfondis.",
   },
   {
     date: "2024 - 2025",
@@ -63,21 +64,55 @@ export const skillsByCategory = [
   },
   {
     category: "Infra & DevOps",
-    skills: ["Docker", "Coolify", "Linux", "CI/CD", "Git"],
+    skills: ["Docker", "Coolify", "Linux", "CI/CD", "Git", "Forgejo"],
   },
 ];
 
+// Projet phare, présenté dans une carte dédiée en tête de la section « Mes projets ».
+export const featuredProject = {
+  name: "Staylow",
+  tagline: "La carte des événements automobiles en France",
+  status: "En bêta publique",
+  role: "Projet personnel — conception, développement & infrastructure",
+  description:
+    "Plateforme web full-stack qui rassemble les événements automobiles en France : rassemblements, expositions, bourses d'échange, balades et compétitions. Les passionnés trouvent les rendez-vous près de chez eux et y inscrivent leur voiture ; les clubs, associations et entreprises publient et gèrent leurs événements.",
+  features: [
+    "Carte interactive synchronisée avec la liste, filtres par catégorie et par date, recherche « Autour de moi »",
+    "Inscription des participants avec leur véhicule, validées par l'organisateur",
+    "Espace organisations : vérification SIRET / RNA, gestion d'équipe, événements ponctuels ou récurrents",
+    "Rattachement d'un événement existant à son organisation",
+    "Pages par région et par catégorie pour le référencement",
+  ],
+  tech: [
+    "Next.js",
+    "TypeScript",
+    "Prisma",
+    "PostgreSQL",
+    "Docker",
+    "Coolify",
+  ],
+  links: [{ label: "Voir le site", href: "https://events.staylow.fr" }],
+};
+
 export const projects = [
   {
-    id: 1,
-    name: "Staylow",
+    name: "s3-drive",
     description:
-      "Plateforme web full-stack de découverte d'événements automobiles (rencontres, trackdays) : carte interactive des événements, authentification, géocodage des lieux et stockage de fichiers (photos/affiches).",
-    tech: "Next.js, TypeScript, Prisma, PostgreSQL, Docker, Coolify",
-    link: "https://events.staylow.fr",
-    role: "Projet personnel — conception, développement & infrastructure",
-    image: null as string | null,
-  }
+      "CLI Linux pour synchroniser un dossier local avec un bucket S3 compatible (AWS S3, MinIO, Scaleway, Cloudflare R2, Garage…) : push, pull et synchronisation bidirectionnelle, simulation (dry-run), gestion des conflits et fichier d'exclusions.",
+    tech: ["Python", "boto3", "Forgejo Actions", "Debian"],
+    role: "Projet personnel — distribué en paquet .deb",
+    link: "https://forgejo.development.staylow.fr/sneuud/s3-drive",
+    linkLabel: "Voir le code",
+  },
+  {
+    name: "sysmon",
+    description:
+      "CLI Linux minimaliste, sans dépendance externe, pour suivre les métriques système (CPU, charge, RAM, swap, disque, réseau) en instantané, en continu ou en JSON. Publié via le registre Debian de Forgejo par une CI déclenchée sur tag.",
+    tech: ["Python", "Shell", "Forgejo Actions", "Debian"],
+    role: "Projet personnel — distribué en paquet .deb",
+    link: "https://forgejo.development.staylow.fr/sneuud/sys-monitoring",
+    linkLabel: "Voir le code",
+  },
 ];
 
 // Section « Hors écran » — ce qui m'anime en dehors du développement.
