@@ -92,6 +92,13 @@ export const featuredProject = {
     "Coolify",
   ],
   links: [{ label: "Voir le site", href: "https://events.staylow.fr" }],
+  // Capture de la page d'accueil, affichée dans un cadre de navigateur.
+  // À refaire quand l'interface change (public/projects/, 1600×1000).
+  preview: {
+    src: "/projects/staylow.jpg",
+    alt: "Page d'accueil de Staylow : carte des événements automobiles, filtres et liste des événements à venir",
+    url: "events.staylow.fr",
+  },
 };
 
 export const projects = [

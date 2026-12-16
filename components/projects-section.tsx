@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -48,6 +49,45 @@ function ExternalLink({
   );
 }
 
+// Capture du projet dans un cadre de navigateur ; un clic ouvre le site.
+function BrowserPreview({
+  preview,
+  href,
+}: {
+  preview: FeaturedProject["preview"];
+  href: string;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group block overflow-hidden rounded-lg border border-border bg-muted/40 transition-colors hover:border-foreground/30"
+    >
+      <div className="flex items-center gap-3 px-3 py-2 border-b border-border">
+        <div className="flex gap-1.5" aria-hidden="true">
+          <span className="size-2.5 rounded-full bg-muted-foreground/30" />
+          <span className="size-2.5 rounded-full bg-muted-foreground/30" />
+          <span className="size-2.5 rounded-full bg-muted-foreground/30" />
+        </div>
+        <span className="flex-1 truncate rounded-md bg-background px-3 py-0.5 text-center text-xs font-mono text-muted-foreground">
+          {preview.url}
+        </span>
+        <span className="w-[42px]" aria-hidden="true" />
+      </div>
+      <Image
+        src={preview.src}
+        alt={preview.alt}
+        width={1600}
+        height={1000}
+        sizes="(min-width: 768px) 704px, 100vw"
+        quality={85}
+        className="w-full h-auto transition-opacity group-hover:opacity-90"
+      />
+    </a>
+  );
+}
+
 // Carte dédiée au projet principal : plus de place pour le contexte et les fonctionnalités.
 function FeaturedProjectCard({ project }: { project: FeaturedProject }) {
   return (
@@ -66,6 +106,10 @@ function FeaturedProjectCard({ project }: { project: FeaturedProject }) {
         </div>
         <Badge variant="secondary">{project.status}</Badge>
       </div>
+
+      {project.preview && (
+        <BrowserPreview preview={project.preview} href={project.links[0].href} />
+      )}
 
       <p className="text-sm text-muted-foreground leading-relaxed">
         {project.description}
