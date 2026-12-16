@@ -14,18 +14,31 @@ export const profile = {
   forgejo_url: "https://forgejo.development.staylow.fr/sneuud",
 };
 
+// `work` : poste occupé en entreprise pendant une formation en alternance.
 export const timeline = [
   {
     date: "2025 - en cours",
     title: "Mastère — Manager en architecture & applications logicielles des SI (BAC+5)",
     content:
       "CESI en alternance - Le Mans. Spécialité : Manager en architecture & applications logicielles des SI : méthodes et outils de gestion de projets approfondis.",
+    work: {
+      company: "KLOCEL",
+      role: "Chef de projet",
+      description:
+        "Gestion de projets clients, de la qualification de la demande jusqu'à la mise en production, pour adapter le logiciel de l'entreprise à leurs besoins.",
+    },
   },
   {
     date: "2024 - 2025",
     title: "Bachelor Concepteur Développeur d'Applications (BAC+3)",
     content:
       "CESI en alternance - Le Mans. Spécialités Concepteur Développeur d'Applications : développement d'applications web et logicielles, bases de données, méthodes de gestion de projet.",
+    work: {
+      company: "KLOCEL",
+      role: "Développeur analyste",
+      description:
+        "Intégration d'une solution de connexion unique (SSO) dans l'application de l'entreprise.",
+    },
   },
   {
     date: "2023 - 2024",

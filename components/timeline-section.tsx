@@ -1,3 +1,4 @@
+import { Briefcase } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import type { timeline } from "@/lib/content";
@@ -27,6 +28,25 @@ export function TimelineSection({
               <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
                 {entry.content}
               </p>
+              {entry.work && (
+                <div className="mt-4 rounded-lg border border-border p-4">
+                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                    <Briefcase
+                      className="size-4 shrink-0 text-foreground"
+                      aria-hidden="true"
+                    />
+                    <span className="font-semibold text-foreground">
+                      {entry.work.role}
+                    </span>
+                    <span className="text-muted-foreground">
+                      chez {entry.work.company} · Alternance
+                    </span>
+                  </p>
+                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                    {entry.work.description}
+                  </p>
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>
