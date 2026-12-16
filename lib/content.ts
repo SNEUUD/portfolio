@@ -24,8 +24,14 @@ export const timeline = [
     work: {
       company: "KLOCEL",
       role: "Chef de projet",
-      description:
-        "Gestion de projets clients, de la qualification de la demande jusqu'à la mise en production, pour adapter le logiciel de l'entreprise à leurs besoins.",
+      summary:
+        "Pilotage des projets d'adaptation de CELLA, le logiciel de l'entreprise, aux besoins de ses clients.",
+      highlights: [
+        "Qualification des demandes clients et analyse de leurs besoins",
+        "Définition des adaptations à apporter à CELLA et suivi de leur réalisation",
+        "Accompagnement du client jusqu'à la mise en production",
+        "Interface entre les clients et l'équipe technique tout au long du projet",
+      ],
     },
   },
   {
@@ -36,8 +42,13 @@ export const timeline = [
     work: {
       company: "KLOCEL",
       role: "Développeur analyste",
-      description:
-        "Intégration d'une solution de connexion unique (SSO) dans l'application de l'entreprise.",
+      summary:
+        "Intégration d'une solution de connexion unique (SSO) dans CELLA, le logiciel de l'entreprise.",
+      highlights: [
+        "Analyse du fonctionnement de l'authentification existante",
+        "Développement de la connexion SSO : les utilisateurs accèdent à CELLA avec leur compte d'entreprise, sans identifiants supplémentaires",
+        "Tests et mise en production de l'intégration",
+      ],
     },
   },
   {

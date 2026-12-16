@@ -43,8 +43,19 @@ export function TimelineSection({
                     </span>
                   </p>
                   <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                    {entry.work.description}
+                    {entry.work.summary}
                   </p>
+                  <ul className="mt-3 grid gap-1.5 text-sm text-muted-foreground leading-relaxed">
+                    {entry.work.highlights.map((highlight) => (
+                      <li key={highlight} className="flex gap-2.5">
+                        <span
+                          className="mt-2 size-1 shrink-0 rounded-full bg-muted-foreground"
+                          aria-hidden="true"
+                        />
+                        {highlight}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
             </CardContent>
