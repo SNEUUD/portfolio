@@ -77,21 +77,15 @@ export function SiteFooter({
                     2. Hébergement
                   </h4>
                   <p>
-                    Le site est hébergé sur un serveur privé virtuel (VPS) loué
-                    auprès de :
+                    Le site est auto-hébergé par l&apos;éditeur sur un serveur
+                    personnel.
                     <br />
                     <br />
-                    <strong>OVH SAS</strong> — SAS au capital de 10 174 560 €,
-                    RCS Lille Métropole 424 761 419, siège 2 rue Kellermann 59100
-                    Roubaix, tél. 1007,{" "}
-                    <a
-                      href="https://www.ovhcloud.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline hover:text-foreground"
-                    >
-                      www.ovhcloud.com
-                    </a>
+                    <strong>Hébergeur :</strong> Christopher Crépin
+                    <br />
+                    <strong>Localisation :</strong> Le Mans (72), France
+                    <br />
+                    <strong>Contact :</strong> {contactEmail}
                   </p>
                 </section>
 

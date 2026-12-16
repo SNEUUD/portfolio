@@ -1,1 +1,1 @@
-export const siteUrl = "https://ccrepin.freeboxos.fr";
+export const siteUrl = "https://portfolio.development.staylow.fr";
