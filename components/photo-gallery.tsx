@@ -56,41 +56,49 @@ export function PhotoGallery({
 
   return (
     <div>
-      <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-8 sm:mb-10 max-w-2xl text-justify">
+      <p className="mb-10 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mb-14 sm:text-lg">
         {intro}
       </p>
 
-      <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
         {photos.map(({ src, caption }, index) => (
           <figure
             key={caption}
-            onClick={() => src && setOpenIndex(index)}
-            className={`group relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-muted basis-[calc(50%-0.375rem)] sm:basis-[calc(33.333%-0.667rem)] grow-0 shrink-0 ${
-              src ? "cursor-pointer" : ""
-            }`}
+            className="group overflow-hidden rounded-[14px] border border-border bg-card transition duration-300 hover:-translate-y-1 hover:border-gold/60"
           >
-            {src ? (
-              <Image
-                src={src}
-                alt={caption}
-                fill
-                quality={60}
-                sizes="(max-width: 640px) 50vw, 33vw"
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
-                onLoad={(e) => {
-                  const img = e.currentTarget;
-                  if (img.naturalWidth && img.naturalHeight) {
-                    reportRatio(src, img.naturalWidth, img.naturalHeight);
-                  }
-                }}
-              />
-            ) : (
-              <div className="flex h-full items-center justify-center text-muted-foreground/50">
-                <Camera className="h-6 w-6" aria-hidden="true" />
-              </div>
-            )}
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-2 sm:p-3 text-xs text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-              {caption}
+            <button
+              type="button"
+              disabled={!src}
+              onClick={() => src && setOpenIndex(index)}
+              aria-label={src ? `Agrandir : ${caption}` : caption}
+              className="relative block aspect-[4/3] w-full overflow-hidden bg-muted enabled:cursor-pointer"
+            >
+              {src ? (
+                <Image
+                  src={src}
+                  alt={caption}
+                  fill
+                  quality={60}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-700 ease-iris group-hover:scale-[1.05]"
+                  onLoad={(e) => {
+                    const img = e.currentTarget;
+                    if (img.naturalWidth && img.naturalHeight) {
+                      reportRatio(src, img.naturalWidth, img.naturalHeight);
+                    }
+                  }}
+                />
+              ) : (
+                <span className="flex h-full items-center justify-center text-faint">
+                  <Camera className="h-6 w-6" aria-hidden="true" />
+                </span>
+              )}
+            </button>
+            <figcaption className="p-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald">
+                Photo · No. {String(index + 1).padStart(2, "0")}
+              </p>
+              <p className="mt-2 font-serif text-lg leading-snug">{caption}</p>
             </figcaption>
           </figure>
         ))}
@@ -99,7 +107,7 @@ export function PhotoGallery({
       <Dialog open={openIndex !== null} onOpenChange={(open) => !open && setOpenIndex(null)}>
         <DialogContent
           showCloseButton={false}
-          className="w-full max-w-xs sm:max-w-sm p-0 gap-0 overflow-hidden bg-neutral-950 border border-white/10 rounded-2xl shadow-2xl max-h-[85vh] flex flex-col"
+          className="w-full max-w-xs sm:max-w-sm p-0 gap-0 overflow-hidden bg-neutral-950 border border-white/10 rounded-[18px] shadow-2xl max-h-[85vh] flex flex-col"
         >
           <DialogTitle className="sr-only">{current?.caption}</DialogTitle>
           <DialogDescription className="sr-only">

@@ -25,8 +25,8 @@ export function SiteFooter({
   const contactEmail = email || FALLBACK_EMAIL;
 
   return (
-    <footer className="pt-12 border-t border-border">
-      <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-muted-foreground">
+    <footer className="border-t border-border py-10">
+      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-faint">
         <p>
           © {new Date().getFullYear()} {fullName || FALLBACK_NAME} - Tous droits
           réservés
@@ -36,7 +36,7 @@ export function SiteFooter({
           <DialogTrigger asChild>
             <Button
               variant="link"
-              className="h-auto p-0 text-xs sm:text-sm text-muted-foreground hover:text-foreground"
+              className="h-auto p-0 font-mono text-[11px] uppercase tracking-[0.14em] text-faint hover:text-gold"
             >
               Mentions légales
             </Button>

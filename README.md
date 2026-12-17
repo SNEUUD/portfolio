@@ -8,8 +8,8 @@ En ligne : <https://portfolio.development.staylow.fr>
 
 - [Next.js](https://nextjs.org) 16 (App Router), React 19, TypeScript
 - Tailwind CSS 4 et composants [shadcn/ui](https://ui.shadcn.com) (Radix UI)
-- Thème clair / sombre avec `next-themes`, carrousel avec Embla
-- Police Geist
+- Thème sombre par défaut et thème clair avec `next-themes`
+- Polices Fraunces (titres), Manrope (texte) et Space Mono (libellés), chargées avec `next/font`
 
 Le site n'a pas de base de données : tout le contenu est statique, dans des fichiers TypeScript.
 
@@ -35,16 +35,23 @@ Le site est alors sur <http://localhost:3000>.
 
 Presque tout se change dans **`lib/content.ts`** :
 
-- `profile` : nom, titre, bio, localisation, disponibilité, liens (GitHub, LinkedIn, Forgejo)
+- `profile` : nom, titre, phrase d'accroche dorée (`tagline`), bio, localisation, liens (GitHub, LinkedIn, Forgejo)
 - `featuredProject` : la carte de Staylow (description, fonctionnalités, stack, capture)
-- `projects` : les autres projets, affichés dans le carrousel
+- `projects` : les autres projets, affichés en cartes à côté de Staylow (avec une vignette de terminal)
 - `skillsByCategory` : les compétences, par catégorie
 - `timeline` : le parcours ; le champ `work` ajoute le poste occupé pendant une alternance
 - `interests` : la section « Hors écran » et ses photos
 
 L'adresse du site est dans **`lib/site.ts`**. Elle sert à l'URL canonique, au `sitemap.xml`, au `robots.txt`, aux balises de partage et aux données structurées.
 
-Les mentions légales sont dans `components/site-footer.tsx`.
+Les mentions légales sont dans `components/site-footer.tsx`. Les titres des sections sont dans `app/page.tsx`.
+
+### Mise en page et effets
+
+- **Navigation** (`components/site-rail.tsx`) : barre fixe à gauche sur ordinateur, en bas sur mobile. Le bouton de la section visible s'allume pendant le défilement.
+- **Transition « iris »** (`components/iris-link.tsx`) : un clic dans la barre ou sur un bouton de l'accueil couvre l'écran d'un cercle doré, saute à la section puis se referme. La page reste entièrement scrollable.
+- **Écran de chargement** (`components/preloader.tsx`) et **curseur** (`components/custom-cursor.tsx`) : purement décoratifs. Ils sont désactivés quand le visiteur a demandé à réduire les animations, et le curseur n'apparaît qu'avec une souris.
+- Les couleurs (laiton, émeraude, fonds) sont des variables CSS dans `app/globals.css`, pour le thème clair et le thème sombre.
 
 ### Images
 

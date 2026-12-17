@@ -1,14 +1,11 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Check } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { ArrowUpRight, Check, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { monoLabel, pillSolid } from "@/lib/styles";
 import type {
   featuredProject as featuredProjectContent,
   projects as projectsContent,
@@ -17,182 +14,246 @@ import type {
 type FeaturedProject = typeof featuredProjectContent;
 type Project = (typeof projectsContent)[number];
 
-function TechBadges({ tech }: { tech: string[] }) {
+// Forme commune au projet principal et aux autres, pour les cartes et le panneau de détail.
+interface Item {
+  id: string;
+  number: string;
+  category: string;
+  name: string;
+  tagline: string;
+  description: string;
+  status?: string;
+  role: string;
+  tech: string[];
+  features?: string[];
+  links: { label: string; href: string }[];
+  preview?: FeaturedProject["preview"];
+}
+
+function toItems(featured: FeaturedProject, projects: Project[]): Item[] {
+  const items: Omit<Item, "number">[] = [
+    {
+      id: featured.name,
+      category: "Projet principal",
+      name: featured.name,
+      tagline: featured.tagline,
+      description: featured.description,
+      status: featured.status,
+      role: featured.role,
+      tech: featured.tech,
+      features: featured.features,
+      links: featured.links,
+      preview: featured.preview,
+    },
+    ...projects.map((p) => ({
+      id: p.name,
+      category: p.category,
+      name: p.name,
+      tagline: p.tagline,
+      description: p.description,
+      role: p.role,
+      tech: p.tech,
+      links: [{ label: p.linkLabel, href: p.link }],
+    })),
+  ];
+  return items.map((item, i) => ({
+    ...item,
+    number: `No. ${String(i + 1).padStart(2, "0")}`,
+  }));
+}
+
+// Vignette des projets sans capture : une fenêtre de terminal avec le nom de la commande.
+function TerminalThumb({ item }: { item: Item }) {
   return (
-    <div className="flex flex-wrap gap-1.5">
-      {tech.map((t) => (
-        <Badge key={t} variant="outline" className="text-xs font-mono">
-          {t}
-        </Badge>
-      ))}
+    <div className="flex h-full flex-col bg-[#0f1216] font-mono text-[#eceef1]">
+      <div className="flex gap-1.5 border-b border-white/10 px-4 py-3" aria-hidden="true">
+        <span className="size-2.5 rounded-full bg-white/15" />
+        <span className="size-2.5 rounded-full bg-white/15" />
+        <span className="size-2.5 rounded-full bg-white/15" />
+      </div>
+      <div className="flex flex-1 flex-col justify-center gap-3 px-6 sm:px-8">
+        <p className="text-xl sm:text-2xl">
+          <span className="text-[#c9a24b]">$</span> {item.name}
+          <span className="ml-1 inline-block h-[1.1em] w-[0.55em] translate-y-[0.15em] animate-pulse bg-[#c9a24b] motion-reduce:animate-none" />
+        </p>
+        <p className="text-xs text-white/40"># {item.tech.join(" · ")}</p>
+      </div>
     </div>
   );
 }
 
-function ExternalLink({
-  href,
-  label,
-  variant,
-  className,
-}: {
-  href: string;
-  label: string;
-  variant?: "default" | "outline";
-  className?: string;
-}) {
-  return (
-    <Button asChild variant={variant} className={className}>
-      <a href={href} target="_blank" rel="noopener noreferrer">
-        {label} <ArrowUpRight className="size-3.5" aria-hidden="true" />
-      </a>
-    </Button>
-  );
-}
-
-// Capture du projet dans un cadre de navigateur ; un clic ouvre le site.
-function BrowserPreview({
-  preview,
-  href,
-}: {
-  preview: FeaturedProject["preview"];
-  href: string;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group block overflow-hidden rounded-lg border border-border bg-muted/40 transition-colors hover:border-foreground/30"
-    >
-      <div className="flex items-center gap-3 px-3 py-2 border-b border-border">
-        <div className="flex gap-1.5" aria-hidden="true">
-          <span className="size-2.5 rounded-full bg-muted-foreground/30" />
-          <span className="size-2.5 rounded-full bg-muted-foreground/30" />
-          <span className="size-2.5 rounded-full bg-muted-foreground/30" />
-        </div>
-        <span className="flex-1 truncate rounded-md bg-background px-3 py-0.5 text-center text-xs font-mono text-muted-foreground">
-          {preview.url}
-        </span>
-        <span className="w-[42px]" aria-hidden="true" />
-      </div>
+function Thumb({ item, sizes }: { item: Item; sizes: string }) {
+  if (item.preview) {
+    return (
       <Image
-        src={preview.src}
-        alt={preview.alt}
+        src={item.preview.src}
+        alt={item.preview.alt}
         placeholder="blur"
-        sizes="(min-width: 768px) 704px, 100vw"
+        sizes={sizes}
         quality={85}
-        className="w-full h-auto transition-opacity group-hover:opacity-90"
+        className="h-full w-full object-cover object-top transition-transform duration-700 ease-iris group-hover:scale-[1.04]"
       />
-    </a>
-  );
+    );
+  }
+  return <TerminalThumb item={item} />;
 }
 
-// Carte dédiée au projet principal : plus de place pour le contexte et les fonctionnalités.
-function FeaturedProjectCard({ project }: { project: FeaturedProject }) {
+function ProjectCard({
+  item,
+  featured,
+  onOpen,
+}: {
+  item: Item;
+  featured: boolean;
+  onOpen: () => void;
+}) {
   return (
-    <article className="rounded-xl border border-border bg-card p-6 sm:p-8 flex flex-col gap-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="space-y-1">
-          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-            Projet principal
-          </p>
-          <h3 className="text-xl sm:text-2xl font-semibold tracking-tight">
-            {project.name}
-          </h3>
-          <p className="text-sm sm:text-base text-muted-foreground">
-            {project.tagline}
-          </p>
-        </div>
-        <Badge variant="secondary">{project.status}</Badge>
-      </div>
-
-      {project.preview && (
-        <BrowserPreview preview={project.preview} href={project.links[0].href} />
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-haspopup="dialog"
+      className={cn(
+        "group flex flex-col overflow-hidden rounded-[14px] border border-border bg-card text-left transition duration-300 ease-iris hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_20px_60px_rgb(0_0_0/0.25)]",
+        featured && "md:col-span-2 lg:grid lg:grid-cols-[1.5fr_1fr]"
       )}
-
-      <p className="text-sm text-muted-foreground leading-relaxed">
-        {project.description}
-      </p>
-
-      <ul className="grid gap-2.5 text-sm">
-        {project.features.map((feature) => (
-          <li key={feature} className="flex gap-2.5">
-            <Check
-              className="size-4 mt-0.5 shrink-0 text-foreground"
-              aria-hidden="true"
-            />
-            <span className="text-muted-foreground leading-relaxed">
-              {feature}
-            </span>
-          </li>
-        ))}
-      </ul>
-
-      <TechBadges tech={project.tech} />
-
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-border">
-        <p className="text-xs text-muted-foreground">{project.role}</p>
-        <div className="flex flex-wrap gap-2">
-          {project.links.map((link) => (
-            <ExternalLink key={link.href} href={link.href} label={link.label} />
-          ))}
-        </div>
+    >
+      <div
+        className={cn(
+          "relative aspect-[16/10] overflow-hidden border-b border-border bg-muted",
+          featured && "lg:aspect-auto lg:h-full lg:min-h-[360px] lg:border-b-0 lg:border-r"
+        )}
+      >
+        <Thumb
+          item={item}
+          sizes={featured ? "(min-width: 1024px) 640px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+        />
+        <span className="absolute bottom-3 left-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[11px] text-white backdrop-blur-sm">
+          {item.number}
+        </span>
       </div>
-    </article>
-  );
-}
-
-function ProjectCard({ project }: { project: Project }) {
-  return (
-    <article className="h-full w-full rounded-xl border border-border bg-card p-6 flex flex-col gap-4">
-      <div className="space-y-1">
-        <h3 className="text-lg font-semibold tracking-tight font-mono">
-          {project.name}
+      <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6 lg:justify-center">
+        <div className="flex items-start justify-between gap-4">
+          <p className={`${monoLabel} text-emerald`}>{item.category}</p>
+          <ArrowUpRight
+            className="size-5 shrink-0 text-faint transition duration-300 group-hover:rotate-45 group-hover:text-gold"
+            aria-hidden="true"
+          />
+        </div>
+        <h3 className={cn("font-serif font-medium", featured ? "text-3xl sm:text-4xl" : "text-2xl")}>
+          {item.name}
         </h3>
-        <p className="text-xs text-muted-foreground">{project.role}</p>
+        <p className="text-sm leading-relaxed text-muted-foreground">{item.tagline}</p>
+        {featured && (
+          <p className="hidden text-sm leading-relaxed text-muted-foreground lg:block">
+            {item.description}
+          </p>
+        )}
+        <p className={`${monoLabel} mt-auto pt-3 text-faint transition-colors group-hover:text-gold`}>
+          Voir le détail
+        </p>
       </div>
-      <p className="text-sm text-muted-foreground leading-relaxed flex-grow">
-        {project.description}
-      </p>
-      <TechBadges tech={project.tech} />
-      <ExternalLink
-        href={project.link}
-        label={project.linkLabel}
-        variant="outline"
-        className="w-full mt-2"
-      />
-    </article>
+    </button>
   );
 }
 
-// Les autres projets défilent dans un carrousel : une carte et un aperçu de la suivante sur mobile pour
-// inviter à faire glisser, deux cartes à partir de sm. Les flèches n'apparaissent
-// que s'il y a plus de projets que de cartes visibles.
-function ProjectsCarousel({ projects }: { projects: Project[] }) {
-  const scrollable = projects.length > 2;
-
+// Panneau latéral qui glisse depuis la droite, avec le fond flouté.
+function ProjectPanel({
+  item,
+  open,
+  onOpenChange,
+}: {
+  item: Item | null;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   return (
-    <Carousel opts={{ align: "start", loop: scrollable }} className="w-full">
-      <CarouselContent className="-ml-4 sm:-ml-6">
-        {projects.map((project) => (
-          <CarouselItem
-            key={project.name}
-            className="pl-4 sm:pl-6 basis-[85%] sm:basis-1/2 flex"
-          >
-            <ProjectCard project={project} />
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-      {scrollable && (
-        <>
-          <CarouselPrevious className="-left-12 hidden md:flex" />
-          <CarouselNext className="-right-12 hidden md:flex" />
-        </>
-      )}
-    </Carousel>
+    <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
+      <DialogPrimitive.Portal>
+        <DialogPrimitive.Overlay className="fixed inset-0 z-[65] bg-background/60 backdrop-blur-md data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+        <DialogPrimitive.Content className="fixed inset-y-0 right-0 z-[66] w-full overflow-y-auto border-l border-border bg-card p-6 shadow-2xl outline-none duration-500 data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:animate-in data-[state=open]:slide-in-from-right sm:max-w-xl sm:p-10">
+          {item && (
+            <>
+              <DialogPrimitive.Close
+                aria-label="Fermer"
+                className="sticky top-0 z-10 float-right -mr-2 -mt-2 grid size-10 place-items-center rounded-full border border-border-strong bg-card text-muted-foreground transition hover:border-gold hover:text-gold"
+              >
+                <X className="size-4" />
+              </DialogPrimitive.Close>
+
+              <div className="group mt-12 aspect-[16/10] overflow-hidden rounded-[14px] border border-border bg-muted">
+                <Thumb item={item} sizes="(min-width: 640px) 496px, 100vw" />
+              </div>
+
+              <p className={`${monoLabel} mt-8 text-gold`}>{item.category}</p>
+              <DialogPrimitive.Title className="mt-2 font-serif text-3xl font-medium sm:text-4xl">
+                {item.name}
+              </DialogPrimitive.Title>
+              <DialogPrimitive.Description className="mt-2 text-muted-foreground">
+                {item.tagline}
+              </DialogPrimitive.Description>
+
+              <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-y border-border py-6 text-sm">
+                {item.status && (
+                  <div>
+                    <dt className={`${monoLabel} text-[10px] text-faint`}>Statut</dt>
+                    <dd className="mt-1.5">{item.status}</dd>
+                  </div>
+                )}
+                <div className={item.status ? "" : "col-span-2"}>
+                  <dt className={`${monoLabel} text-[10px] text-faint`}>Rôle</dt>
+                  <dd className="mt-1.5">{item.role}</dd>
+                </div>
+                <div className="col-span-2">
+                  <dt className={`${monoLabel} text-[10px] text-faint`}>Stack</dt>
+                  <dd className="mt-2 flex flex-wrap gap-1.5">
+                    {item.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-full border border-border-strong px-2.5 py-1 font-mono text-xs text-muted-foreground"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              </dl>
+
+              <p className="mt-6 leading-relaxed text-muted-foreground">{item.description}</p>
+
+              {item.features && (
+                <ul className="mt-6 grid gap-3 text-sm">
+                  {item.features.map((feature) => (
+                    <li key={feature} className="flex gap-3">
+                      <Check className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                      <span className="leading-relaxed text-muted-foreground">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div className="mt-10 flex flex-wrap gap-3">
+                {item.links.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={pillSolid}
+                  >
+                    {link.label}
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </>
+          )}
+        </DialogPrimitive.Content>
+      </DialogPrimitive.Portal>
+    </DialogPrimitive.Root>
   );
 }
 
+// Cartes numérotées ; un clic ouvre le détail du projet dans le panneau latéral.
 export function ProjectsSection({
   featured,
   projects,
@@ -200,10 +261,28 @@ export function ProjectsSection({
   featured: FeaturedProject;
   projects: Project[];
 }) {
+  const items = toItems(featured, projects);
+  // Le projet affiché reste en place pendant l'animation de fermeture du panneau.
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  const current = items.find((item) => item.id === selectedId) ?? null;
+
   return (
-    <div className="flex flex-col gap-6">
-      <FeaturedProjectCard project={featured} />
-      {projects.length > 0 && <ProjectsCarousel projects={projects} />}
-    </div>
+    <>
+      <div className="grid gap-5 md:grid-cols-2 lg:gap-6">
+        {items.map((item, i) => (
+          <ProjectCard
+            key={item.id}
+            item={item}
+            featured={i === 0}
+            onOpen={() => {
+              setSelectedId(item.id);
+              setOpen(true);
+            }}
+          />
+        ))}
+      </div>
+      <ProjectPanel item={current} open={open} onOpenChange={setOpen} />
+    </>
   );
 }

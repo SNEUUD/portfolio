@@ -6,49 +6,60 @@ import {
   projects,
   interests,
 } from "@/lib/content";
-import { ModeToggle } from "@/components/theme-button";
 import { Section } from "@/components/section";
-import { ProfileHeader } from "@/components/profile-header";
+import { Hero } from "@/components/hero";
+import { SiteRail } from "@/components/site-rail";
+import { IrisOverlay } from "@/components/iris-link";
+import { Preloader } from "@/components/preloader";
+import { CustomCursor } from "@/components/custom-cursor";
 import { ProjectsSection } from "@/components/projects-section";
 import { PhotoGallery } from "@/components/photo-gallery";
 import { SkillsSection } from "@/components/skills-section";
 import { TimelineSection } from "@/components/timeline-section";
+import { ContactSection } from "@/components/contact-section";
 import { SiteFooter } from "@/components/site-footer";
 import { profilePageJsonLd, serializeJsonLd } from "@/lib/structured-data";
 
 export default function Page() {
+  const initial = profile.full_name.charAt(0);
+
   return (
-    <div className="min-h-screen">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(profilePageJsonLd) }}
       />
-      <main className="container mx-auto px-4 py-20 sm:py-28 lg:py-32">
-        <div className="max-w-3xl mx-auto">
-          <ProfileHeader profile={profile} />
+      <Preloader initial={initial} />
+      <SiteRail initial={initial} />
+      <main className="pb-16 md:pb-0 md:pl-[var(--rail-w)]">
+        <div className="mx-auto max-w-6xl px-5 sm:px-10 lg:px-16">
+          <Hero profile={profile} />
 
-          <Section title="Mes projets">
+          <Section id="projets" eyebrow="Projets" title="Ce que je conçois, du code au serveur.">
             <ProjectsSection featured={featuredProject} projects={projects} />
           </Section>
 
-          <Section title="Mes compétences">
+          <Section id="competences" eyebrow="Compétences" title="Les outils de mon quotidien.">
             <SkillsSection skillsByCategory={skillsByCategory} />
           </Section>
 
-          <Section title="Mon parcours">
+          <Section id="parcours" eyebrow="Parcours" title="Entre l'école et l'entreprise.">
             <TimelineSection timelineData={timeline} />
           </Section>
 
-          <Section title="Hors écran">
+          <Section id="hors-ecran" eyebrow="Hors écran" title="Automobile, endurance et photographie.">
             <PhotoGallery intro={interests.intro} photos={interests.photos} />
+          </Section>
+
+          <Section id="contact" eyebrow="Contact" title="Une idée, une question ? Écrivez-moi.">
+            <ContactSection profile={profile} />
           </Section>
 
           <SiteFooter fullName={profile?.full_name} email={profile?.email} />
         </div>
       </main>
-      <div className="fixed bottom-4 right-4 z-50">
-        <ModeToggle />
-      </div>
-    </div>
+      <IrisOverlay />
+      <CustomCursor />
+    </>
   );
 }

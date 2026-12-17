@@ -1,20 +1,33 @@
 import { Reveal } from "@/components/reveal";
 
 interface SectionProps {
+  id: string;
+  eyebrow: string;
   title: string;
   children: React.ReactNode;
 }
 
-// Enveloppe commune à toutes les sections de la page : espacement, bordure et titre.
-export function Section({ title, children }: SectionProps) {
+// Enveloppe commune des sections : ancre de navigation, libellé doré et grand titre serif.
+export function Section({ id, eyebrow, title, children }: SectionProps) {
   return (
-    <section className="py-16 sm:py-20 border-t border-border">
+    <section
+      id={id}
+      tabIndex={-1}
+      aria-labelledby={`${id}-title`}
+      className="scroll-mt-0 border-t border-border py-20 outline-none sm:py-28"
+    >
       <Reveal>
-        <h2 className="text-xl sm:text-2xl font-semibold tracking-tight mb-8 sm:mb-10">
+        <p className="eyebrow mb-4">{eyebrow}</p>
+        <h2
+          id={`${id}-title`}
+          className="max-w-3xl font-serif text-3xl font-medium leading-[1.12] sm:text-4xl lg:text-5xl"
+        >
           {title}
         </h2>
       </Reveal>
-      <Reveal delay={100}>{children}</Reveal>
+      <Reveal delay={100} className="mt-10 sm:mt-14">
+        {children}
+      </Reveal>
     </section>
   );
 }

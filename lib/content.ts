@@ -3,6 +3,8 @@ import staylowPreview from "@/public/projects/staylow.jpg";
 export const profile = {
   full_name: "Christopher Crépin",
   title: "Développeur Full-Stack — Freelance",
+  // Seconde ligne du grand titre d'accueil, en italique doré.
+  tagline: "Du front à l'infrastructure.",
   availability: "Disponible pour missions",
   languages: "Anglais B1",
   bio: "Développeur full-stack en Mastère architecture & applications logicielles. Je conçois et développe des applications web de bout en bout, du front jusqu'à l'infrastructure. Je suis disponible pour des missions freelance en développement web full-stack.",
@@ -135,6 +137,8 @@ export const featuredProject = {
 export const projects = [
   {
     name: "s3-drive",
+    category: "CLI Linux",
+    tagline: "Synchroniser un dossier local avec un bucket S3",
     description:
       "CLI Linux pour synchroniser un dossier local avec un bucket S3 compatible (AWS S3, MinIO, Scaleway, Cloudflare R2, Garage…) : push, pull et synchronisation bidirectionnelle, simulation (dry-run), gestion des conflits et fichier d'exclusions.",
     tech: ["Python", "boto3", "Forgejo Actions", "Debian"],
@@ -144,6 +148,8 @@ export const projects = [
   },
   {
     name: "sysmon",
+    category: "CLI Linux",
+    tagline: "Suivre les métriques système depuis le terminal",
     description:
       "CLI Linux minimaliste, sans dépendance externe, pour suivre les métriques système (CPU, charge, RAM, swap, disque, réseau) en instantané, en continu ou en JSON. Publié via le registre Debian de Forgejo par une CI déclenchée sur tag.",
     tech: ["Python", "Shell", "Forgejo Actions", "Debian"],
