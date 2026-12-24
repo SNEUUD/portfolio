@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { Camera, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { Reveal } from "@/components/reveal";
 import {
   Dialog,
   DialogContent,
@@ -56,11 +57,13 @@ export function PhotoGallery({
 
   return (
     <div>
-      <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-8 sm:mb-10 max-w-2xl text-justify">
-        {intro}
-      </p>
+      <Reveal delay={100}>
+        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-8 sm:mb-10 max-w-2xl text-justify">
+          {intro}
+        </p>
+      </Reveal>
 
-      <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
+      <Reveal className="flex flex-wrap justify-center gap-3 sm:gap-4">
         {photos.map(({ src, caption }, index) => (
           <figure
             key={caption}
@@ -94,7 +97,7 @@ export function PhotoGallery({
             </figcaption>
           </figure>
         ))}
-      </div>
+      </Reveal>
 
       <Dialog open={openIndex !== null} onOpenChange={(open) => !open && setOpenIndex(null)}>
         <DialogContent

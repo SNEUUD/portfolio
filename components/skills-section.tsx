@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/reveal";
+
 export function SkillsSection({
   skillsByCategory,
 }: {
@@ -6,7 +8,7 @@ export function SkillsSection({
   return (
     <div className="flex flex-col gap-8">
       {skillsByCategory.map(({ category, skills }) => (
-        <div key={category}>
+        <Reveal key={category}>
           <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-3">
             {category}
           </h3>
@@ -20,7 +22,7 @@ export function SkillsSection({
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       ))}
     </div>
   );
