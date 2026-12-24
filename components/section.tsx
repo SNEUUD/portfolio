@@ -6,6 +6,7 @@ interface SectionProps {
 }
 
 // Enveloppe commune à toutes les sections de la page : espacement, bordure et titre.
+// Chaque section anime elle-même son contenu, bloc par bloc, avec Reveal.
 export function Section({ title, children }: SectionProps) {
   return (
     <section className="py-16 sm:py-20 border-t border-border">
@@ -14,7 +15,7 @@ export function Section({ title, children }: SectionProps) {
           {title}
         </h2>
       </Reveal>
-      <Reveal delay={100}>{children}</Reveal>
+      {children}
     </section>
   );
 }

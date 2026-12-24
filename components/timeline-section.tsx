@@ -1,4 +1,5 @@
 import { Briefcase } from "lucide-react";
+import { Reveal } from "@/components/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -16,7 +17,7 @@ export function TimelineSection({
         className="bg-border absolute left-2 top-4 h-full"
       />
       {timelineData.map((entry, index) => (
-        <div key={index} className="relative mb-10 pl-8">
+        <Reveal key={index} className="relative mb-10 pl-8">
           <div className="bg-foreground absolute left-0 top-3.5 flex size-4 items-center justify-center rounded-full z-10" />
           <h4 className="text-sm text-muted-foreground tracking-tight mb-1 pl-3">
             {entry.date}
@@ -83,7 +84,7 @@ export function TimelineSection({
               )}
             </CardContent>
           </Card>
-        </div>
+        </Reveal>
       ))}
     </div>
   );
