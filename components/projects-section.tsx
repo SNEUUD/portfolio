@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight, Check } from "lucide-react";
+import { Reveal } from "@/components/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -202,8 +203,14 @@ export function ProjectsSection({
 }) {
   return (
     <div className="flex flex-col gap-6">
-      <FeaturedProjectCard project={featured} />
-      {projects.length > 0 && <ProjectsCarousel projects={projects} />}
+      <Reveal delay={100}>
+        <FeaturedProjectCard project={featured} />
+      </Reveal>
+      {projects.length > 0 && (
+        <Reveal>
+          <ProjectsCarousel projects={projects} />
+        </Reveal>
+      )}
     </div>
   );
 }
